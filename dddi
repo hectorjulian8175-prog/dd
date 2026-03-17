@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H&A Party Rentals – Stephenville, TX</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+/* =============================================
+   EASY EDIT ZONE — colors live here
+   ============================================= */
+:root {
+  --brand-red:    #d42b2b;
+  --brand-blue:   #1565c0;
+  --brand-yellow: #ffc107;
+  --brand-green:  #2e7d32;
+  --light-bg:     #f5f7fa;
+  --card-bg:      #ffffff;
+  --text-dark:    #1a1a2e;
+  --text-mid:     #4a4a6a;
+  --text-light:   #8888aa;
+  --nav-bg:       #1a1a2e;
+  --nav-active:   #d42b2b;
+  --border:       #e2e6f0;
+  --radius:       14px;
+  --shadow:       0 4px 24px rgba(0,0,0,0.10);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Nunito', sans-serif; background: var(--light-bg); color: var(--text-dark); }
+
+/* ── NAV ── */
+nav {
+  background: var(--nav-bg);
+  position: sticky; top: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  min-height: 68px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 0.7rem;
+  cursor: pointer;
+}
+.nav-logo img {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--brand-yellow);
+  object-fit: cover;
+}
+.nav-logo-text {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.25rem;
+  color: var(--brand-yellow);
+  line-height: 1.1;
+}
+.nav-logo-text small {
+  display: block;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav-tabs {
+  display: flex; align-items: center; gap: 0.2rem;
+  list-style: none;
+}
+.nav-tabs li button {
+  background: none; border: none; cursor: pointer;
+  color: rgba(255,255,255,0.65);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-tabs li button:hover { color: white; background: rgba(255,255,255,0.08); }
+.nav-tabs li button.active {
+  color: white;
+  background: var(--nav-active);
+}
+
+.nav-book {
+  background: var(--brand-yellow);
+  color: var(--text-dark) !important;
+  font-weight: 800 !important;
+  padding: 0.55rem 1.2rem !important;
+  border-radius: 100px !important;
+}
+.nav-book:hover { background: #ffca28 !important; color: var(--text-dark) !important; }
+
+/* hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; background: none; border: none; }
+.hamburger span { display: block; width: 24px; height: 2.5px; background: white; border-radius: 2px; transition: 0.3s; }
+.mobile-menu {
+  display: none; position: fixed; top: 68px; left: 0; right: 0;
+  background: var(--nav-bg); z-index: 199;
+  flex-direction: column; padding: 1rem;
+  border-bottom: 2px solid var(--brand-yellow);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu button {
+  background: none; border: none; color: rgba(255,255,255,0.8);
+  font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 700;
+  padding: 0.75rem 1rem; text-align: left; border-radius: 8px;
+  text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer;
+}
+.mobile-menu button.active { color: white; background: var(--nav-active); }
+
+/* ── PAGES ── */
+.page { display: none; animation: fadeIn 0.3s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 40%, rgba(212,43,43,0.18) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(255,193,7,0.12) 0%, transparent 50%);
+}
+.hero-logo {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  border: 4px solid var(--brand-yellow);
+  object-fit: cover;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 0 40px rgba(255,193,7,0.3);
+  position: relative; z-index: 1;
+}
+.hero h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  color: white; line-height: 1.1;
+  position: relative; z-index: 1;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+}
+.hero h1 span { color: var(--brand-yellow); }
+.hero-sub {
+  color: rgba(255,255,255,0.65);
+  font-size: 1rem; font-weight: 600;
+  margin: 0.6rem 0 0.4rem;
+  position: relative; z-index: 1;
+}
+.hero-location {
+  color: rgba(255,255,255,0.4); font-size: 0.85rem;
+  margin-bottom: 2rem; position: relative; z-index: 1;
+}
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.8rem 1.8rem; border-radius: 100px;
+  font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 800;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-yellow { background: var(--brand-yellow); color: var(--text-dark); box-shadow: 0 4px 20px rgba(255,193,7,0.4); }
+.btn-yellow:hover { background: #ffca28; transform: translateY(-2px); }
+.btn-ghost { background: rgba(255,255,255,0.1); color: white; border: 1.5px solid rgba(255,255,255,0.25); }
+.btn-ghost:hover { background: rgba(255,255,255,0.18); }
+
+/* category strip */
+.cat-strip {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  padding: 2.5rem 2rem;
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+.cat-card {
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  background: var(--light-bg); border-radius: var(--radius);
+  padding: 1.2rem 2rem;
+  border: 2px solid transparent;
+  cursor: pointer; transition: all 0.2s;
+  min-width: 140px;
+}
+.cat-card:hover, .cat-card.active {
+  border-color: var(--brand-red);
+  background: #fff5f5;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+.cat-icon { font-size: 2rem; }
+.cat-label { font-weight: 800; font-size: 0.85rem; color: var(--text-dark); text-align: center; }
+
+/* delivery bar */
+.delivery-bar {
+  background: var(--brand-blue);
+  color: white; text-align: center;
+  padding: 0.9rem 2rem;
+  font-size: 0.88rem; font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.delivery-bar span { color: var(--brand-yellow); }
+
+/* ── INVENTORY SECTIONS ── */
+.section-wrap { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; }
+.section-title-row {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid var(--brand-yellow);
+}
+.section-title-row h2 {
+  font-size: 1.8rem; font-weight: 900;
+  color: var(--text-dark);
+}
+.section-title-row .section-icon { font-size: 2rem; }
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.item-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: all 0.25s;
+}
+.item-card:hover { transform: translateY(-5px); box-shadow: 0 10px 40px rgba(0,0,0,0.14); }
+
+/* image gallery inside card */
+.card-gallery { position: relative; height: 220px; overflow: hidden; background: #eee; }
+.card-gallery img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 0.4s;
+}
+.card-gallery img.shown { opacity: 1; }
+.gallery-dots {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 5px; z-index: 2;
+}
+.gallery-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  border: none; cursor: pointer; padding: 0; transition: background 0.2s;
+}
+.gallery-dot.active { background: white; }
+.gallery-prev, .gallery-next {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(0,0,0,0.35); color: white; border: none;
+  width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+  font-size: 0.9rem; display: flex; align-items: center; justify-content: center;
+  z-index: 2; opacity: 0; transition: opacity 0.2s;
+}
+.card-gallery:hover .gallery-prev,
+.card-gallery:hover .gallery-next { opacity: 1; }
+.gallery-prev { left: 8px; }
+.gallery-next { right: 8px; }
+
+/* badge */
+.item-badge {
+  position: absolute; top: 10px; left: 10px; z-index: 3;
+  background: var(--brand-red); color: white;
+  font-size: 0.7rem; font-weight: 800;
+  padding: 0.2rem 0.6rem; border-radius: 100px;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+
+.card-body { padding: 1.2rem 1.3rem 1.4rem; }
+.card-name { font-size: 1.15rem; font-weight: 900; color: var(--text-dark); margin-bottom: 0.6rem; }
+
+.card-specs {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0.35rem 0.8rem;
+  margin-bottom: 1rem;
+}
+.spec { font-size: 0.8rem; color: var(--text-mid); }
+.spec strong { color: var(--text-dark); font-weight: 800; }
+
+.price-row {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 0.5rem;
+}
+.price-tag {
+  background: var(--brand-yellow);
+  color: var(--text-dark);
+  font-weight: 900; font-size: 0.88rem;
+  padding: 0.3rem 0.8rem; border-radius: 100px;
+}
+.price-tag + .price-tag { background: #e3f2fd; color: var(--brand-blue); }
+
+.book-btn {
+  background: var(--brand-red); color: white;
+  padding: 0.5rem 1.2rem; border-radius: 100px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem; font-weight: 800;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.2s;
+}
+.book-btn:hover { background: #b71c1c; transform: scale(1.04); }
+
+/* chairs & tables simple card */
+.simple-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  display: flex; gap: 2rem; align-items: flex-start;
+  flex-wrap: wrap;
+}
+.simple-card img {
+  width: 220px; height: 160px;
+  object-fit: cover; border-radius: 10px;
+  flex-shrink: 0;
+}
+.simple-card-info h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 0.8rem; }
+.simple-card-info ul { list-style: none; margin-bottom: 1.2rem; }
+.simple-card-info ul li {
+  padding: 0.3rem 0;
+  font-size: 0.9rem; color: var(--text-mid);
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 0.5rem; align-items: center;
+}
+.simple-card-info ul li::before { content: '✓'; color: var(--brand-green); font-weight: 900; }
+
+/* ── CONTACT PAGE ── */
+.contact-wrap { max-width: 700px; margin: 0 auto; padding: 3rem 1.5rem; text-align: center; }
+.contact-wrap h2 { font-size: 2rem; font-weight: 900; margin-bottom: 0.5rem; }
+.contact-wrap p { color: var(--text-mid); margin-bottom: 2.5rem; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+.contact-tile {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1.8rem 1rem;
+  box-shadow: var(--shadow);
+  text-decoration: none; color: inherit;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+.contact-tile:hover { border-color: var(--brand-red); transform: translateY(-3px); }
+.contact-tile-icon { font-size: 2.2rem; margin-bottom: 0.6rem; }
+.contact-tile h3 { font-size: 1rem; font-weight: 900; margin-bottom: 0.25rem; }
+.contact-tile p { font-size: 0.82rem; color: var(--text-light); margin: 0; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--nav-bg);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  font-size: 0.82rem;
+}
+footer .f-logo {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.4rem;
+  color: var(--brand-yellow);
+  margin-bottom: 0.5rem;
+}
+footer a { color: var(--brand-yellow); text-decoration: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .nav-tabs { display: none; }
+  .hamburger { display: flex; }
+  .cat-card { min-width: 110px; padding: 0.9rem 1.2rem; }
+  .items-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .simple-card { flex-direction: column; }
+  .simple-card img { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     ✏️  INVENTORY — EDIT HERE TO UPDATE YOUR PRODUCTS
+     Change names, prices, dimensions, or image URLs anytime!
+     Images: paste any image URL between the quotes.
+     ============================================================ -->
+<script>
+const INVENTORY = {
+
+  waterSlides: [
+    {
+      name: "Pirate Ship Water Slide",
+      badge: "Popular",
+      specs: { Length: "25'", Width: "8'", Height: "10'" },
+      prices: { "Dry": "$250/day", "Wet": "$350/day" },
+      images: [https://i.imgur.com/6SHDUWq.jpeg
+        "https://onuniverse-assets.imgix.net/9D287255-DCC1-4C1A-AC3D-F208CB6E50B5?fit=crop&auto=compress,format&q=80&w=700",
+        "https://onuniverse-assets.imgix.net/54E6E3A7-6857-4956-AD00-AE39684D894A?fit=crop&auto=compress,format&q=80&w=700",
+        "https://onuniverse-assets.imgix.net/66691774-0EA5-4662-9C45-720B0082EA65?fit=crop&auto=compress,format&q=80&w=700",
+        "https://onuniverse-assets.imgix.net/2AECEA7B-B690-443D-919A-D9A31D765CFF?fit=crop&auto=compress,format&q=80&w=700",
+        "https://onuniverse-assets.imgix.net/E8D7D14B-EE73-4038-863A-5ABCFC4D7F3A?fit=crop&auto=compress,format&q=80&w=700"
+      ]
+    },
+    {
+      name: "Ocean Blue Water Slide",
+      badge: "",
+      specs: { Length: "30'", Width: "9'", Height: "25'" },
+      prices: { "Dry": "$250/day", "Wet": "$300/day" },
+      images: [https://i.imgur.com/CTqoqzc.jpeg
+        "https://onuniverse-assets.imgix.net/0F3D7491-EDE4-444F-8176-79F5AEECE482?fit=crop&auto=compress,format&q=80&w=700",
+        "https://onuniverse-assets.imgix.net/88522C0A-DA70-45A3-A8E2-8309ABF1B0BD?fit=crop&auto=compress,format&q=80&w=700",
+        "https://onuniverse-assets.imgix.net/339C04A1-CA11-4095-B7EE-477F6CB6DD3D?fit=crop&auto=compress,format&q=80&w=700",
+        "https://onuniverse-assets.imgix.net/4E38683A-6F00-43ED-84FB-9B60CB8E2103?fit=crop&auto=compress,format&q=80&w=700"
+      ]
+    }
+    // ➕ To add a new water slide, copy one block above and paste it here
+  ],
+
+  bouncyHouses: [
+    {
+      name: "Bouncy Castle #1",
+      badge: "",
+      specs: { Length: "9'", Width: "9'", Height: "12'" },
+      prices: { "Daily": "$175" },
+      images: [
+        "https://onuniverse-assets.imgix.net/1DCF90FA-8FB9-4642-A420-E5E6615797A6?w=700&fit=crop&auto=compress,format&q=80",
+        "https://onuniverse-assets.imgix.net/1947C060-2DCC-4B41-AA63-3F9DD8481DB2?w=700&fit=crop&auto=compress,format&q=80",
+        "https://onuniverse-assets.imgix.net/5CAEBC7B-223C-4CA0-8D19-6342B63EDE78?w=700&fit=crop&auto=compress,format&q=80",
+        "https://onuniverse-assets.imgix.net/92356B35-9D94-4F5F-B8F5-4C8281103936?w=700&fit=crop&auto=compress,format&q=80"
+      ]
+    },
+    {
+      name: "Bouncy Castle #2",
+      badge: "",
+      specs: { Length: "9'", Width: "9'", Height: "12'" },
+      prices: { "Daily": "$180" },
+      images: [
+        "https://onuniverse-assets.imgix.net/F2B53E6E-0353-49F0-B795-3496F60657C9?w=700&fit=clip&auto=compress,format&q=80"
+      ]
+    },
+    {
+      name: "Bouncy Castle #3",
+      badge: "",
+      specs: { Length: "9'", Width: "9'", Height: "12'" },
+      prices: { "Daily": "$175" },
+      images: [
+        "https://onuniverse-assets.imgix.net/11C16FAD-2B7D-4665-9189-2A85C84B8E5A?w=700&fit=crop&auto=compress,format&q=80",
+        "https://onuniverse-assets.imgix.net/E9A7D8ED-0C49-4F3A-8CDE-10090138B425?w=700&fit=crop&auto=compress,format&q=80",
+        "https://onuniverse-assets.imgix.net/BECB1979-FC4C-46D9-BCC4-185A2466E7DE?w=700&fit=crop&auto=compress,format&q=80"
+      ]
+    },
+    {
+      name: "Bouncy Castle #4",
+      badge: "",
+      specs: { Length: "9'", Width: "9'", Height: "12'" },
+      prices: { "Daily": "$175" },
+      images: [
+        "https://onuniverse-assets.imgix.net/3D357419-1B38-4A77-9ABE-372BB0CB48D9?w=700&fit=crop&auto=compress,format&q=80",
+        "https://onuniverse-assets.imgix.net/D3414FA7-83BE-47E7-944C-A4EFF7D2ADA2?w=700&fit=crop&auto=compress,format&q=80",
+        "https://onuniverse-assets.imgix.net/1B487726-ACDB-4C5E-A8B9-2D1F41FBA07D?w=700&fit=crop&auto=compress,format&q=80"
+      ]
+    }
+    // ➕ To add a new bouncy house, copy one block above and paste it here
+  ],
+
+  chairsTables: {
+    image: "https://onuniverse-assets.imgix.net/0ACDC166-450C-4641-A538-7A84F8C6A7AB?q=80&w=700&fit=crop&auto=compress,format",
+    details: [
+      "6 chairs included with every table",
+      "Maximum of 5 tables per rental",
+      "$20 per table (chairs included)",
+      "Delivery available in Stephenville area"
+    ]
+  }
+
+};
+
+// ── phone number — change once here, updates everywhere
+const PHONE = "2544341053";
+const PHONE_DISPLAY = "(254) 434-1053";
+</script>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <img src="https://onuniverse-assets.imgix.net/CED18E89-7A71-4B64-9D17-853B5355FF94?w=200&q=80&fit=crop&auto=compress,format" alt="H&A Logo">
+    <div class="nav-logo-text">
+      H&amp;A
+      <small>Party Rentals</small>
+    </div>
+  </div>
+
+  <ul class="nav-tabs" id="navTabs">
+    <li><button onclick="showPage('home')" data-page="home" class="active">🏠 Home</button></li>
+    <li><button onclick="showPage('waterslides')" data-page="waterslides">💦 Water Slides</button></li>
+    <li><button onclick="showPage('bouncy')" data-page="bouncy">🏰 Bouncy Houses</button></li>
+    <li><button onclick="showPage('tables')" data-page="tables">🪑 Chairs &amp; Tables</button></li>
+    <li><button onclick="showPage('contact')" data-page="contact">📞 Contact</button></li>
+    <li><button class="nav-book" onclick="window.location='sms:'+PHONE">📱 Book Now</button></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button onclick="showPage('home');toggleMobileMenu()" data-mpage="home" class="active">🏠 Home</button>
+  <button onclick="showPage('waterslides');toggleMobileMenu()" data-mpage="waterslides">💦 Water Slides</button>
+  <button onclick="showPage('bouncy');toggleMobileMenu()" data-mpage="bouncy">🏰 Bouncy Houses</button>
+  <button onclick="showPage('tables');toggleMobileMenu()" data-mpage="tables">🪑 Chairs &amp; Tables</button>
+  <button onclick="showPage('contact');toggleMobileMenu()" data-mpage="contact">📞 Contact</button>
+  <button onclick="window.location='sms:'+PHONE" style="color:var(--brand-yellow)">📱 Text to Book</button>
+</div>
+
+<!-- ============================================================
+     HOME PAGE
+     ============================================================ -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <img class="hero-logo"
+      src="https://onuniverse-assets.imgix.net/CED18E89-7A71-4B64-9D17-853B5355FF94?w=300&q=80&fit=crop&auto=compress,format"
+      alt="H&A Party Rentals Logo">
+    <h1>H&amp;A <span>Party</span><br>Rentals</h1>
+    <p class="hero-sub">Water Slides · Bouncy Houses · Chairs &amp; Tables</p>
+    <p class="hero-location">📍 Stephenville, TX &amp; Surrounding Areas</p>
+    <div class="hero-btns">
+      <button class="btn btn-yellow" onclick="window.location='sms:'+PHONE">📱 Text to Book</button>
+      <button class="btn btn-ghost" onclick="showPage('waterslides')">View Inventory →</button>
+    </div>
+  </div>
+
+  <div class="delivery-bar">
+    🚚 <span>FREE delivery</span> in Stephenville &amp; surrounding area &nbsp;|&nbsp; Text <span id="phoneBar"></span> to schedule
+  </div>
+
+  <div class="cat-strip">
+    <div class="cat-card" onclick="showPage('waterslides')">
+      <div class="cat-icon">💦</div>
+      <div class="cat-label">Water Slides</div>
+    </div>
+    <div class="cat-card" onclick="showPage('bouncy')">
+      <div class="cat-icon">🏰</div>
+      <div class="cat-label">Bouncy Houses</div>
+    </div>
+    <div class="cat-card" onclick="showPage('tables')">
+      <div class="cat-icon">🪑</div>
+      <div class="cat-label">Chairs &amp; Tables</div>
+    </div>
+    <div class="cat-card" onclick="showPage('contact')">
+      <div class="cat-icon">📞</div>
+      <div class="cat-label">Contact Us</div>
+    </div>
+  </div>
+
+  <div class="section-wrap">
+    <div class="section-title-row">
+      <span class="section-icon">🌟</span>
+      <h2>Why Choose H&amp;A?</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;">
+      <div style="background:white;border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);text-align:center;">
+        <div style="font-size:2rem;margin-bottom:0.5rem;">🚚</div>
+        <div style="font-weight:900;margin-bottom:0.3rem;">We Deliver &amp; Set Up</div>
+        <div style="font-size:0.85rem;color:var(--text-light);">We haul everything to your yard and set it up so you don't have to.</div>
+      </div>
+      <div style="background:white;border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);text-align:center;">
+        <div style="font-size:2rem;margin-bottom:0.5rem;">✅</div>
+        <div style="font-weight:900;margin-bottom:0.3rem;">Clean &amp; Safe</div>
+        <div style="font-size:0.85rem;color:var(--text-light);">Every rental is cleaned and inspected before your event.</div>
+      </div>
+      <div style="background:white;border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);text-align:center;">
+        <div style="font-size:2rem;margin-bottom:0.5rem;">💬</div>
+        <div style="font-weight:900;margin-bottom:0.3rem;">Easy Booking</div>
+        <div style="font-size:0.85rem;color:var(--text-light);">Just send a text — no forms, no hassle, no waiting.</div>
+      </div>
+      <div style="background:white;border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);text-align:center;">
+        <div style="font-size:2rem;margin-bottom:0.5rem;">🎉</div>
+        <div style="font-weight:900;margin-bottom:0.3rem;">Local &amp; Trusted</div>
+        <div style="font-size:0.85rem;color:var(--text-light);">Proudly serving Stephenville families for every occasion.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     WATER SLIDES PAGE
+     ============================================================ -->
+<div class="page" id="page-waterslides">
+  <div class="section-wrap">
+    <div class="section-title-row">
+      <span class="section-icon">💦</span>
+      <h2>Water Slides</h2>
+    </div>
+    <div class="items-grid" id="waterSlidesGrid"></div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <button class="btn btn-yellow" onclick="window.location='sms:'+PHONE" style="font-size:1rem;padding:0.9rem 2.5rem;">
+        📱 Text to Book a Slide
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     BOUNCY HOUSES PAGE
+     ============================================================ -->
+<div class="page" id="page-bouncy">
+  <div class="section-wrap">
+    <div class="section-title-row">
+      <span class="section-icon">🏰</span>
+      <h2>Bouncy Houses &amp; Castles</h2>
+    </div>
+    <div class="items-grid" id="bouncyGrid"></div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <button class="btn btn-yellow" onclick="window.location='sms:'+PHONE" style="font-size:1rem;padding:0.9rem 2.5rem;">
+        📱 Text to Book a Bouncy House
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CHAIRS & TABLES PAGE
+     ============================================================ -->
+<div class="page" id="page-tables">
+  <div class="section-wrap">
+    <div class="section-title-row">
+      <span class="section-icon">🪑</span>
+      <h2>Chairs &amp; Tables</h2>
+    </div>
+    <div id="tablesContent"></div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <button class="btn btn-yellow" onclick="window.location='sms:'+PHONE" style="font-size:1rem;padding:0.9rem 2.5rem;">
+        📱 Text to Reserve Tables
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CONTACT PAGE
+     ============================================================ -->
+<div class="page" id="page-contact">
+  <div class="contact-wrap">
+    <h2>Get in Touch</h2>
+    <p>The easiest way to book is to send us a text — we'll get back to you quickly!</p>
+    <div class="contact-grid">
+      <a class="contact-tile" id="smsLink" href="#">
+        <div class="contact-tile-icon">💬</div>
+        <h3>Send a Text</h3>
+        <p id="phoneTile"></p>
+      </a>
+      <a class="contact-tile" id="callLink" href="#">
+        <div class="contact-tile-icon">📞</div>
+        <h3>Give Us a Call</h3>
+        <p id="callTile"></p>
+      </a>
+    </div>
+    <p style="font-size:0.85rem;color:var(--text-light);">📍 Serving Stephenville, TX and surrounding communities</p>
+  </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="f-logo">H&amp;A Party Rentals</div>
+  <p>Stephenville, TX &nbsp;·&nbsp; <a id="footerPhone" href="#">(254) 434-1053</a></p>
+  <p style="margin-top:0.5rem;">© 2025 H&amp;A Party Rentals. All rights reserved.</p>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+// ── Fill in phone links
+document.getElementById('phoneBar').textContent = PHONE_DISPLAY;
+document.getElementById('phoneTile').textContent = PHONE_DISPLAY;
+document.getElementById('callTile').textContent = PHONE_DISPLAY;
+document.getElementById('smsLink').href = 'sms:' + PHONE;
+document.getElementById('callLink').href = 'tel:' + PHONE;
+document.getElementById('footerPhone').href = 'tel:' + PHONE;
+
+// ── Page navigation
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+
+  document.querySelectorAll('[data-page]').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === id);
+  });
+  document.querySelectorAll('[data-mpage]').forEach(b => {
+    b.classList.toggle('active', b.dataset.mpage === id);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ── Build an item card with photo gallery
+function buildCard(item) {
+  const imgs = item.images;
+  const imgTags = imgs.map((src, i) =>
+    `<img src="${src}" alt="${item.name}" class="${i === 0 ? 'shown' : ''}" loading="lazy">`
+  ).join('');
+
+  const dots = imgs.length > 1
+    ? `<div class="gallery-dots">${imgs.map((_, i) =>
+        `<button class="gallery-dot ${i === 0 ? 'active' : ''}" onclick="setSlide(this,${i})"></button>`
+      ).join('')}</div>`
+    : '';
+
+  const arrows = imgs.length > 1
+    ? `<button class="gallery-prev" onclick="stepSlide(this,-1)">‹</button>
+       <button class="gallery-next" onclick="stepSlide(this,1)">›</button>`
+    : '';
+
+  const badge = item.badge ? `<div class="item-badge">${item.badge}</div>` : '';
+
+  const specsHtml = Object.entries(item.specs).map(([k,v]) =>
+    `<div class="spec"><strong>${k}:</strong> ${v}</div>`
+  ).join('');
+
+  const pricesHtml = Object.entries(item.prices).map(([k,v]) =>
+    `<span class="price-tag">${k}: ${v}</span>`
+  ).join('');
+
+  return `
+    <div class="item-card">
+      <div class="card-gallery">
+        ${badge}
+        ${imgTags}
+        ${dots}
+        ${arrows}
+      </div>
+      <div class="card-body">
+        <div class="card-name">${item.name}</div>
+        <div class="card-specs">${specsHtml}</div>
+        <div class="price-row">
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">${pricesHtml}</div>
+          <a class="book-btn" href="sms:${PHONE}">Book Now</a>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── Gallery slide helpers
+function getGallery(el) {
+  const card = el.closest('.card-gallery');
+  const imgs = [...card.querySelectorAll('img')];
+  const dots = [...card.querySelectorAll('.gallery-dot')];
+  const current = imgs.findIndex(i => i.classList.contains('shown'));
+  return { card, imgs, dots, current };
+}
+function goToSlide(card, idx) {
+  const imgs = [...card.querySelectorAll('img')];
+  const dots = [...card.querySelectorAll('.gallery-dot')];
+  imgs.forEach((im, i) => im.classList.toggle('shown', i === idx));
+  dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+}
+function setSlide(dotEl, idx) {
+  goToSlide(dotEl.closest('.card-gallery'), idx);
+}
+function stepSlide(btnEl, dir) {
+  const { card, imgs, current } = getGallery(btnEl);
+  const next = (current + dir + imgs.length) % imgs.length;
+  goToSlide(card, next);
+}
+
+// ── Auto-slide every 3.5s
+setInterval(() => {
+  document.querySelectorAll('.card-gallery').forEach(card => {
+    const imgs = [...card.querySelectorAll('img')];
+    if (imgs.length < 2) return;
+    const cur = imgs.findIndex(i => i.classList.contains('shown'));
+    goToSlide(card, (cur + 1) % imgs.length);
+  });
+}, 3500);
+
+// ── Render inventory grids
+function renderGrid(items, containerId) {
+  document.getElementById(containerId).innerHTML = items.map(buildCard).join('');
+}
+
+renderGrid(INVENTORY.waterSlides, 'waterSlidesGrid');
+renderGrid(INVENTORY.bouncyHouses, 'bouncyGrid');
+
+// Chairs & Tables
+const ct = INVENTORY.chairsTables;
+document.getElementById('tablesContent').innerHTML = `
+  <div class="simple-card">
+    <img src="${ct.image}" alt="Chairs and Tables">
+    <div class="simple-card-info">
+      <h3>Tables &amp; Chair Sets</h3>
+      <ul>${ct.details.map(d => `<li>${d}</li>`).join('')}</ul>
+      <div class="price-row">
+        <span class="price-tag">$20 / table</span>
+        <a class="book-btn" href="sms:${PHONE}">Book Now</a>
+      </div>
+    </div>
+  </div>`;
+</script>
+</body>
+</html>
+
